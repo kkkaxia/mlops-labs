@@ -35,7 +35,9 @@ Opisy laboratoriów są po angielsku.
 Optuna pokazuje najlepszy wynik walidacji krzyżowej, jaki znalazła. Jest to najwyższa z 50 liczb, więc część tego wyniku to szczęście. Żeby sprawdzić, ile
 z niego zostaje, każdy podział danych ma własne szukanie, a zwycięzca jest porównany z domyślnym lasem losowym na wierszach, których szukanie nie używało.
 
-<img src="labs/02_tuning/figure.png" alt="Zysk ze strojenia na dwóch tabelach: na 569 guzach +0,6 punktu w szukaniu i -0,4 w granicach szumu na nowych wierszach, na 20 640 okręgach +1,2 i +0,9" width="100%">
+<img src="docs/tuning.gif" alt="Animacja 50 prób Optuny na 569 guzach: najlepszy wynik w szukaniu rośnie do 0,7 punktu ponad domyślny las, a na nowych wierszach te same lasy kończą na 0,0. We wszystkich 50 szukaniach: +0,6 ± 0,5 w szukaniu, -0,4 ± 1,1 na nowych wierszach" width="100%">
+
+Po lewej szukanie, którego zyski są najbliższe średniej. Obie tabele opisuje [laboratorium 2](labs/02_tuning/README.md).
 
 - **569 guzów:** w samym szukaniu dokładność rośnie o 0,6 punktu. Na nowych wierszach różnica wynosi -0,4 ± 1,1 punktu, czyli mieści się w granicach szumu.
 - **20 640 okręgów Kalifornii:** zysk na nowych wierszach to 0,9 ± 0,4 punktu R2, we wszystkich 10 podziałach. Ta metoda znajduje więc zysk, jeśli on istnieje.

@@ -66,6 +66,14 @@ def _check_winner(task, X, y, split, saved: dict, tolerance: float) -> None:
     assert found == pytest.approx({name: saved[name] for name in found}, abs=tolerance)
 
 
+def test_animation_shows_one_of_the_saved_searches():
+    saved = searches("02_tuning")
+    shown, winner = saved["trials"][0], saved["tumours"][saved["trials"][0]["division"]]
+    assert max(shown["cv"]) == winner["cv_tuned"]
+    assert shown["test_of_best"][-1] == winner["test_tuned"]
+    assert [shown["cv_default"], shown["test_default"]] == [winner["cv_default"], winner["test_default"]]
+
+
 def test_repeating_the_pruning_searches():
     """Boosting differs a little between systems and scikit-learn versions, so only the comparison must hold exactly."""
     parts, saved = pruning.divide(*data.read(), seed=1), searches("02_pruning")

@@ -1,13 +1,14 @@
 """Lab 2: all searches with Optuna. They take about an hour of processor time, so they are saved in searches.json.
 
 python labs/02_tuning/search.py            # every part
-python labs/02_tuning/search.py tumours    # one part: tumours, seeds, noise or houses
+python labs/02_tuning/search.py tumours    # one part: tumours, seeds, noise, houses or trials
 """
 
 import json
 import sys
 from pathlib import Path
 
+import numpy as np
 from joblib import Parallel, delayed
 from sklearn.model_selection import RepeatedKFold, RepeatedStratifiedKFold, train_test_split
 
@@ -53,7 +54,23 @@ def random_answers() -> list:
     return jobs
 
 
-PARTS = {"tumours": tumours, "seeds": seeds, "noise": random_answers, "houses": houses}
+def typical(rows: list[dict]) -> int:
+    """The division whose two gains, in the search and on new rows, are closest to the average of all divisions."""
+    gains = np.array([[row[f"{kind}_tuned"] - row[f"{kind}_default"] for kind in ("cv", "test")] for row in rows])
+    return int(np.argmin(np.hypot(*(gains - gains.mean(axis=0)).T).round(9)))
+
+
+def trials() -> list:
+    """Every trial of one search, for the animation. The search is one of the 50 in the part tumours."""
+    X, y = data.read()
+    number = typical(json.loads(SAVED.read_text(encoding="utf-8"))["tumours"])
+    splits = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=SEED).split(X, y)
+    train, test = list(splits)[number]
+    parts = (X.iloc[train], y.iloc[train]), (X.iloc[test], y.iloc[test])
+    return [delayed(lambda: {"division": number, **tuning.history(TUMOURS, *parts, number)})()]
+
+
+PARTS = {"tumours": tumours, "seeds": seeds, "noise": random_answers, "houses": houses, "trials": trials}
 
 
 def main() -> None:

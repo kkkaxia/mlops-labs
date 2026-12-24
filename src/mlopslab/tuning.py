@@ -81,6 +81,23 @@ def tuned_and_default(task: Task, train, test, seed: int) -> dict:
     }
 
 
+def history(task: Task, train, test, seed: int) -> dict:
+    """The same search trial by trial. The test rows score every new best forest, but the search does not see it."""
+    study = search(task, *train, seed)
+    scores, test_scores = [], []
+    for trial in study.trials:
+        if trial.value > max(scores, default=-np.inf):
+            on_test = task.score(train, test, trial.params)
+        scores.append(trial.value)
+        test_scores.append(on_test)
+    return {
+        "cv_default": task.cross_validate(*train),
+        "test_default": task.score(train, test),
+        "cv": scores,
+        "test_of_best": test_scores,
+    }
+
+
 def noise(seed: int, rows: int, columns: int = 30) -> tuple[np.ndarray, np.ndarray]:
     """Random numbers with random answers, half of them 1. No model can be right more often than in 50%."""
     rng = np.random.default_rng(seed)

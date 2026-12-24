@@ -33,7 +33,9 @@ The labs then measure what Optuna adds to this model: 50 trials raise the score 
 Optuna shows the best cross-validation score it has found. This is the highest of 50 numbers, so a part of it is luck. To see how much is left, every
 division of the data gets its own search, and the winner is compared with the default random forest on rows that the search did not use.
 
-<img src="labs/02_tuning/figure.png" alt="Gain from tuning on two tables: on 569 tumours +0.6 points in the search and -0.4 within noise on new rows, on 20 640 districts +1.2 and +0.9" width="100%">
+<img src="docs/tuning.gif" alt="Animation of 50 trials of Optuna on 569 tumours: the best score in the search rises to 0.7 points above the default forest, on new rows the same forests end at 0.0. In all 50 searches: +0.6 ± 0.5 in the search, -0.4 ± 1.1 on new rows" width="100%">
+
+Left: the search whose gains are closest to the average. Both tables are in [lab 2](labs/02_tuning/README.md).
 
 - **569 tumours:** the search gains 0.6 points of accuracy for itself. On new rows the difference is -0.4 ± 1.1 points, within noise.
 - **20 640 districts of California:** the gain on new rows is 0.9 ± 0.4 points of R2, in all 10 divisions. The method can find a gain when there is one.

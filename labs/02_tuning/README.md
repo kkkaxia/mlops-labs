@@ -43,3 +43,6 @@ were between 0.960 and 0.969. On the test 11 of them gave the same 0.9561 as the
 [`src/mlopslab/tuning.py`](../../src/mlopslab/tuning.py) and [`src/mlopslab/evaluate.py`](../../src/mlopslab/evaluate.py).
 `python labs/02_tuning/run.py` counts the results from the saved searches, `python labs/02_tuning/search.py` repeats all 100 searches. That took
 about 20 minutes on nine cores.
+
+`python labs/02_tuning/animation.py` draws the animation from the main README. It shows division 3 of the 50, because its two gains are the closest to the
+average. `python labs/02_tuning/search.py trials` repeats that search trial by trial, about a minute.
