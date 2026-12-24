@@ -1,0 +1,109 @@
+{
+  "first version": {
+    "accuracy": 0.958,
+    "f1_macro": 0.9547,
+    "malignant_missed": 4,
+    "benign_flagged": 2,
+    "test tumours": 143,
+    "accuracy interval": [
+      0.9115,
+      0.9806
+    ],
+    "confusion": [
+      [
+        49,
+        4
+      ],
+      [
+        2,
+        88
+      ]
+    ],
+    "same as scikit-learn": true,
+    "model read back gives the same answers": true
+  },
+  "runs": 60,
+  "runs read back with the same metrics": 60,
+  "wrong answers": {
+    "seed of the forest": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "max_depth, from 1 to 20": [
+      12,
+      8,
+      7,
+      6,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "division of the data": [
+      7,
+      7,
+      5,
+      5,
+      6,
+      4,
+      4,
+      6,
+      3,
+      7,
+      9,
+      10,
+      6,
+      7,
+      7,
+      4,
+      6,
+      1,
+      7,
+      3
+    ]
+  },
+  "accuracy": {
+    "seed of the forest": {
+      "lowest": 0.958,
+      "highest": 0.958
+    },
+    "max_depth, from 1 to 20": {
+      "lowest": 0.9161,
+      "highest": 0.958
+    },
+    "division of the data": {
+      "lowest": 0.9301,
+      "highest": 0.993
+    }
+  }
+}

@@ -28,7 +28,7 @@ the training parts of repeated divisions overlap.
 
 ## Check on a known answer
 
-Twenty tables of random numbers got random answers, half of them 1. No model can be right in more than 50% of new rows. The best score of the search was
+Twenty tables of random numbers got random answers, half of them 1. On average no model can be right in more than 50% of new rows. The best score of the search was
 54.5% on average and 57.8% at most. The winners had 50.1% on 2000 new rows. So 4.5 points of such a score come only from choosing the
 highest of 50 numbers.
 
