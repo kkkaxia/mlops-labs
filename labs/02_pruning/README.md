@@ -25,6 +25,8 @@ the final score.
 - Stopping changed the winner in 9 of 20 searches, because the next trials learn from the earlier ones. The change of accuracy on new rows is +0.5 ± 1.2
   points, within noise.
 - The rule is asked for the first time after 21 trees, as in the first version.
+- The table was counted on macOS with scikit-learn 1.10. On Linux or with scikit-learn 1.9 the scores of boosting differ a little, so a single search can
+  stop other trials. All 20 searches were not repeated there.
 
 ## Checks
 

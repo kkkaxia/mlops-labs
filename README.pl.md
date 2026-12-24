@@ -10,7 +10,7 @@
 
 # Laboratoria z MLOps
 
-Jedno polecenie, `dvc repro`, przygotowuje dane, trenuje model, liczy metryki i zapisuje uruchomienie w MLflow. Każdy, kto je wykona, dostanie te same
+Jedno polecenie, `dvc repro --force`, przygotowuje dane, trenuje model, liczy metryki i zapisuje uruchomienie w MLflow. Każdy, kto je wykona, dostanie te same
 liczby. Laboratoria mierzą potem, ile do tego modelu dodaje Optuna: 50 prób podnosi wynik w samym szukaniu o 0,6 punktu, a na nowych danych nie daje nic.
 
 [Laboratoria](#laboratoria) | [Strojenie](#czy-strojenie-pomaga) | [Znalezione błędy](#błędy-znalezione-przy-przepisywaniu) | [Uruchomienie](#uruchomienie) | [Struktura](#struktura)
@@ -64,10 +64,11 @@ git clone https://github.com/kkkaxia/mlops-labs.git
 cd mlops-labs
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-dvc repro
+dvc repro --force
 ```
 
-Pierwsze uruchomienie trwa kilka sekund i musi dać metryki zapisane w [`metrics.json`](metrics.json). Drugie `dvc repro` nie ma już nic do zrobienia. Ustawienia są
+Trwa to kilka sekund i musi dać metryki zapisane w [`metrics.json`](metrics.json). Wyniki są w gicie, więc bez `--force` świeżo sklonowane repozytorium
+pominęłoby ostatni etap. Potem zwykłe `dvc repro` uruchamia tylko to, co się zmieniło. Ustawienia są
 w [`params.yaml`](params.yaml). Serwer ani konto nie są potrzebne. Uruchomienia można obejrzeć po wpisaniu
 `mlflow ui --port 5050 --backend-store-uri sqlite:///mlflow/mlflow.db`.
 

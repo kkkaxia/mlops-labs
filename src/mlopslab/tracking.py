@@ -12,10 +12,9 @@ from pathlib import Path
 
 os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")  # must be set before MLflow is imported
 
+import mlflow
 import numpy as np
 from mlflow.tracking import MlflowClient
-
-import mlflow
 
 FOLDER = Path("mlflow")
 FOREST_TYPES = ["sklearn.tree._tree.Tree"]  # the only type in a forest that skops does not trust by itself

@@ -10,7 +10,7 @@
 
 # MLOps labs
 
-One command, `dvc repro`, prepares the data, trains a model, counts its metrics and saves the run in MLflow. Anyone who runs it gets the same numbers.
+One command, `dvc repro --force`, prepares the data, trains a model, counts its metrics and saves the run in MLflow. Anyone who runs it gets the same numbers.
 The labs then measure what Optuna adds to this model: 50 trials raise the score inside the search by 0.6 points and give nothing on new data.
 
 [Labs](#labs) | [Tuning](#does-tuning-help) | [Mistakes found](#mistakes-found-while-rewriting) | [Run it](#run-it) | [Structure](#structure)
@@ -61,10 +61,11 @@ git clone https://github.com/kkkaxia/mlops-labs.git
 cd mlops-labs
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-dvc repro
+dvc repro --force
 ```
 
-The first run takes a few seconds and must give the metrics saved in [`metrics.json`](metrics.json). A second `dvc repro` finds nothing to do. Settings are in
+This takes a few seconds and must give the metrics saved in [`metrics.json`](metrics.json). The results are kept in git, so without `--force` a fresh clone would
+skip the last stage. After that, plain `dvc repro` runs only what has changed. Settings are in
 [`params.yaml`](params.yaml). No server and no account is needed. Runs are visible after
 `mlflow ui --port 5050 --backend-store-uri sqlite:///mlflow/mlflow.db`.
 

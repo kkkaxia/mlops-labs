@@ -33,7 +33,8 @@ jobs:
       - run: ruff format --check .
       - name: The pipeline gives the saved metrics
         run: |
-          dvc repro
+          rm metrics.json predictions.csv
+          dvc repro --force
           git diff --exit-code metrics.json predictions.csv
       - name: The second run has nothing to do
         run: dvc repro | tee second.txt && grep "up to date" second.txt && ! grep "Running stage" second.txt

@@ -8,12 +8,12 @@ from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import mlflow
 import numpy as np
 import yaml
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
-import mlflow
 from mlopslab import data, evaluate, report, tracking
 from mlopslab import style as kz
 from mlopslab.stages.prepare import split

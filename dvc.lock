@@ -80,8 +80,8 @@ stages:
       size: 1244
     - path: src/mlopslab/tracking.py
       hash: md5
-      md5: 2fe9dc22fdd9c49a2e8c57ba5de314c3
-      size: 3380
+      md5: c48d3bb837a2cafdb305171531ab00f2
+      size: 3379
     params:
       params.yaml:
         data:
