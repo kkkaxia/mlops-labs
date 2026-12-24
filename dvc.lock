@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m mlopslab.stages.prepare
+    deps:
+    - path: data/breast_cancer.csv
+      hash: md5
+      md5: dd6f7a2b4078350952a60b42bd775e61
+      size: 121385
+    - path: src/mlopslab/data.py
+      hash: md5
+      md5: 313dbba37ff0a0911268f8cadacf9003
+      size: 642
+    - path: src/mlopslab/stages/prepare.py
+      hash: md5
+      md5: 97ab5c1cd1f6ea1c6697c6884c9d789e
+      size: 1053
+    params:
+      params.yaml:
+        data:
+          test_size: 0.25
+          seed: 42
+    outs:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: 3e5dd5596d0bd9ff11b1c1311d8acf06
+      size: 30841
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: cd470343e7076959be4dea0e3f630848
+      size: 91036
+  train:
+    cmd: python -m mlopslab.stages.train
+    deps:
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: cd470343e7076959be4dea0e3f630848
+      size: 91036
+    - path: src/mlopslab/data.py
+      hash: md5
+      md5: 313dbba37ff0a0911268f8cadacf9003
+      size: 642
+    - path: src/mlopslab/stages/train.py
+      hash: md5
+      md5: 61008c514894863cc6809fd9f90d2e43
+      size: 613
+    params:
+      params.yaml:
+        model:
+          n_estimators: 200
+          max_depth: 6
+          random_state: 42
+    outs:
+    - path: models/forest.joblib
+      hash: md5
+      md5: d84a8532ddeba25cdb03d55f607bf8eb
+      size: 843241
+  evaluate:
+    cmd: python -m mlopslab.stages.evaluate
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: 3e5dd5596d0bd9ff11b1c1311d8acf06
+      size: 30841
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: cd470343e7076959be4dea0e3f630848
+      size: 91036
+    - path: models/forest.joblib
+      hash: md5
+      md5: d84a8532ddeba25cdb03d55f607bf8eb
+      size: 843241
+    - path: src/mlopslab/data.py
+      hash: md5
+      md5: 313dbba37ff0a0911268f8cadacf9003
+      size: 642
+    - path: src/mlopslab/stages/evaluate.py
+      hash: md5
+      md5: 1ff4d1aad01a0957fe9bfee8ba3a4182
+      size: 1244
+    - path: src/mlopslab/tracking.py
+      hash: md5
+      md5: 2fe9dc22fdd9c49a2e8c57ba5de314c3
+      size: 3380
+    params:
+      params.yaml:
+        data:
+          test_size: 0.25
+          seed: 42
+        model:
+          n_estimators: 200
+          max_depth: 6
+          random_state: 42
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: ca2c4bbf91e008545cc8f247ca598892
+      size: 98
+    - path: predictions.csv
+      hash: md5
+      md5: ce40683c8d9dcb63f0eea09accb7af1a
+      size: 2331

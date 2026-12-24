@@ -1,0 +1,40 @@
+stages:
+  prepare:
+    cmd: python -m mlopslab.stages.prepare
+    deps:
+      - data/breast_cancer.csv
+      - src/mlopslab/data.py
+      - src/mlopslab/stages/prepare.py
+    params:
+      - data
+    outs:
+      - data/prepared/train.csv
+      - data/prepared/test.csv
+  train:
+    cmd: python -m mlopslab.stages.train
+    deps:
+      - data/prepared/train.csv
+      - src/mlopslab/data.py
+      - src/mlopslab/stages/train.py
+    params:
+      - model
+    outs:
+      - models/forest.joblib
+  evaluate:
+    cmd: python -m mlopslab.stages.evaluate
+    deps:
+      - data/prepared/test.csv
+      - data/prepared/train.csv
+      - models/forest.joblib
+      - src/mlopslab/data.py
+      - src/mlopslab/stages/evaluate.py
+      - src/mlopslab/tracking.py
+    params:
+      - data
+      - model
+    outs:
+      - predictions.csv:
+          cache: false
+    metrics:
+      - metrics.json:
+          cache: false

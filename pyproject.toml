@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlopslab"
+version = "1.0.0"
+description = "A pipeline that anyone can repeat with DVC and MLflow, and a measurement of what Optuna adds to it"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "dvc>=3.67",
+  "joblib>=1.5",
+  "matplotlib>=3.10",
+  "mlflow>=3.16",
+  "numpy>=2.4",
+  "optuna>=4.5",
+  "pandas>=3.0",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.9",
+  "scipy>=1.17",
+]
+
+[project.optional-dependencies]
+dev = ["ipykernel>=7", "nbmake>=1.5.5", "pytest>=9", "ruff>=0.15"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mlopslab = ["fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
