@@ -26,6 +26,7 @@ def numbers() -> dict[str, list[str]]:
         "02_tuning": [
             gain(tuning["tumours"]["gain on new rows"]),
             gain(tuning["houses"]["gain on new rows"]),
+            f"{tuning['tumours']['gain in cross-validation']['mean'] * 100:.1f}",
             f"{tuning['random answers']['best cross-validation score'] + 1e-6:.1%}",  # saved as 0.5445, exactly 0.54451
         ],
         "02_pruning": [
@@ -47,7 +48,17 @@ def test_main_page_has_the_saved_numbers(name):
 @pytest.mark.parametrize("lab", list(numbers()))
 def test_lab_page_has_the_saved_numbers(lab):
     text = (ROOT / "labs" / lab / "README.md").read_text(encoding="utf-8")
+    if lab == "02_tuning":
+        for table in ("tumours", "houses"):
+            found = RESULTS[lab][table]
+            inside = found["gain in cross-validation"]
+            assert f"{inside['mean'] * 100:.1f} ± {inside['standard deviation'] * 100:.1f}" in text
+            lost = found["gain lost on new rows"]
+            assert f"{lost['mean'] * 100:.2f} ± {lost['margin'] * 100:.2f}" in text
     if lab == "02_pruning":
+        assert gain(RESULTS[lab]["pruned minus full, new rows"]) in text
+        times = [row["processor time compared with no pruning"] for row in RESULTS[lab]["methods"].values()]
+        assert "| processor time | " + " | ".join(f"{time:.0%}" for time in times) + " |" in text
         trees = RESULTS[lab]["methods"]["asked during training"]["trees in all searches"]
         assert f"{trees:,}".replace(",", " ") in text
     assert [part for part in numbers()[lab] if part not in text] == []

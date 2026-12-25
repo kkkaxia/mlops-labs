@@ -1,6 +1,7 @@
 """The numbers in results.json, and therefore in the texts, must follow from the code."""
 
 import json
+import math
 import runpy
 import shutil
 from pathlib import Path
@@ -64,6 +65,36 @@ def _check_winner(task, X, y, split, saved: dict, tolerance: float) -> None:
         "test_tuned": task.score(train, test, saved["params"]),
     }
     assert found == pytest.approx({name: saved[name] for name in found}, abs=tolerance)
+
+
+@pytest.mark.parametrize("method", list(pruning.METHODS))
+def test_saved_pruning_searches_are_possible(method):
+    """A trial that was not stopped has 300 trees, a stopped one at least 21, because the rule waits for 20 steps."""
+    for row in searches("02_pruning")[method]:
+        assert row["trees"] == sum(row["trained"])
+        assert len(row["trained"]) == pruning.TRIALS
+        whole = pruning.TREES * (pruning.TRIALS - row["stopped"])
+        assert whole + 21 * row["stopped"] <= row["trees"] <= pruning.TREES * pruning.TRIALS
+        assert row["trained"].count(pruning.TREES) >= pruning.TRIALS - row["stopped"]
+        if method != "asked during training":
+            assert row["trees"] == pruning.TREES * pruning.TRIALS
+
+
+def test_saved_pruning_decisions_do_not_depend_on_when_the_question_is_asked():
+    saved = searches("02_pruning")
+    for after, during in zip(saved["asked after training"], saved["asked during training"], strict=True):
+        assert [after[name] for name in ("stopped", "params")] == [during[name] for name in ("stopped", "params")]
+
+
+def test_animation_shows_the_first_typical_search():
+    """Seven divisions are equally close to the average, up to rounding of the computer; the first one is shown."""
+    saved = searches("02_tuning")
+    gains = [[row[f"{kind}_tuned"] - row[f"{kind}_default"] for kind in ("cv", "test")] for row in saved["tumours"]]
+    middle = [sum(column) / len(gains) for column in zip(*gains, strict=True)]
+    away = [math.dist(gain, middle) for gain in gains]
+    closest = [number for number, distance in enumerate(away) if math.isclose(distance, min(away), abs_tol=1e-9)]
+    assert closest == [3, 22, 33, 35, 43, 45, 47]
+    assert saved["trials"][0]["division"] == closest[0]
 
 
 def test_animation_shows_one_of_the_saved_searches():

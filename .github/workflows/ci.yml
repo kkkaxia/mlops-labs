@@ -40,3 +40,21 @@ jobs:
         run: dvc repro | tee second.txt && grep "up to date" second.txt && ! grep "Running stage" second.txt
       - run: pytest -q
       - run: pytest -q --nbmake notebooks
+
+  lowest-versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install exactly the lowest versions from pyproject.toml
+        run: |
+          python -c "import tomllib; p = tomllib.load(open('pyproject.toml', 'rb'))['project']; print(*p['dependencies'], *p['optional-dependencies']['dev'], sep='\n')" | sed 's/>=/==/' > lowest.txt
+          pip install -e ".[dev]" -c lowest.txt
+      - run: |
+          rm metrics.json predictions.csv
+          dvc repro --force
+          git diff --exit-code metrics.json predictions.csv
+      - run: pytest -q tests/test_known_answers.py tests/test_texts.py

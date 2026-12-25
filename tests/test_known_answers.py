@@ -39,7 +39,7 @@ def test_metrics_agree_with_scikit_learn():
 
 def test_difference_calculated_by_hand():
     # differences 1, 2, 3: mean 2, variance 1, error sqrt(1/3 + 1/4), quantile of Student's t with 2 degrees 4.3027
-    found = evaluate.compare([0, 0, 0], [1, 2, 3])
+    found = evaluate.compare([0, 0, 0], [1, 2, 3], test_to_train=1 / 4)
     assert found.mean == pytest.approx(2)
     assert found.margin == pytest.approx(4.3027 * np.sqrt(7 / 12), abs=1e-3)
     assert found.within_noise
