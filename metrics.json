@@ -1,0 +1,6 @@
+{
+  "accuracy": 0.958042,
+  "f1_macro": 0.95467,
+  "malignant_missed": 4,
+  "benign_flagged": 2
+}

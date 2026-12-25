@@ -1,0 +1,83 @@
+{
+  "tumours": {
+    "divisions": 50,
+    "default, new rows": 0.9576,
+    "tuned, new rows": 0.9533,
+    "tuned, own cross-validation": 0.9635,
+    "gain in cross-validation": {
+      "mean": 0.0061,
+      "standard deviation": 0.005
+    },
+    "gain on new rows": {
+      "mean": -0.0044,
+      "margin": 0.0115,
+      "verdict": "within noise"
+    },
+    "gain lost on new rows": {
+      "mean": 0.0105,
+      "margin": 0.0133,
+      "verdict": "within noise"
+    },
+    "winners by max_features": {
+      "log2": 20,
+      "None": 17,
+      "sqrt": 13
+    },
+    "tuned better, equal, worse": [
+      8,
+      17,
+      25
+    ]
+  },
+  "houses": {
+    "divisions": 10,
+    "default, new rows": 0.81,
+    "tuned, new rows": 0.8193,
+    "tuned, own cross-validation": 0.8097,
+    "gain in cross-validation": {
+      "mean": 0.0122,
+      "standard deviation": 0.0011
+    },
+    "gain on new rows": {
+      "mean": 0.0093,
+      "margin": 0.004,
+      "verdict": "larger than noise"
+    },
+    "gain lost on new rows": {
+      "mean": 0.0029,
+      "margin": 0.0038,
+      "verdict": "within noise"
+    },
+    "winners by max_features": {
+      "log2": 10
+    },
+    "tuned better, equal, worse": [
+      10,
+      0,
+      0
+    ]
+  },
+  "one division": {
+    "searches": 20,
+    "cv default": 0.9538,
+    "test default": 0.9561,
+    "cv tuned, lowest and highest": [
+      0.9604,
+      0.9692
+    ],
+    "test tuned, lowest and highest": [
+      0.9386,
+      0.9561
+    ],
+    "test the same as default": 11,
+    "different winners": 20
+  },
+  "random answers": {
+    "tables": 20,
+    "right answer": 0.5,
+    "best cross-validation score": 0.5445,
+    "highest of all": 0.578,
+    "margin": 0.0079,
+    "winner on new rows": 0.5012
+  }
+}

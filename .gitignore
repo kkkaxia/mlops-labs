@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and system
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Outputs of the pipeline and local MLflow runs
+/data/prepared/
+/models/
+/mlflow/
+
+# California Housing: downloaded by python -m mlopslab.housing, its licence is not clear
+/data/housing.csv

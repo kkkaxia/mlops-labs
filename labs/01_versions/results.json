@@ -1,0 +1,59 @@
+{
+  "changes": {
+    "first run": {
+      "started": [
+        "prepare",
+        "train",
+        "evaluate"
+      ],
+      "as expected": true,
+      "accuracy": 0.958
+    },
+    "no change": {
+      "started": [],
+      "as expected": true,
+      "accuracy": 0.958
+    },
+    "max_depth from 6 to 4": {
+      "started": [
+        "train",
+        "evaluate"
+      ],
+      "as expected": true,
+      "accuracy": 0.958
+    },
+    "max_depth back to 6": {
+      "started": [
+        "evaluate"
+      ],
+      "as expected": true,
+      "accuracy": 0.958
+    },
+    "a comment in train.py": {
+      "started": [
+        "train"
+      ],
+      "as expected": true,
+      "accuracy": 0.958
+    },
+    "the model file deleted": {
+      "started": [],
+      "as expected": true,
+      "accuracy": 0.958
+    },
+    "one number in the data": {
+      "started": [
+        "prepare",
+        "train",
+        "evaluate"
+      ],
+      "as expected": true,
+      "accuracy": 0.958
+    }
+  },
+  "housing.csv": {
+    "rows": 20640,
+    "md5": "ca5b757f0729c68d74d05bf9d9ca8486",
+    "same as in class": true
+  }
+}

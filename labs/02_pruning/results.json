@@ -1,0 +1,47 @@
+{
+  "divisions": 20,
+  "trials in a search": 40,
+  "methods": {
+    "no pruning": {
+      "trees in all searches": 240000,
+      "trials stopped in all searches": 0,
+      "trees compared with no pruning": 1.0,
+      "processor time compared with no pruning": 1.0,
+      "validation": 0.9746,
+      "new rows": 0.9518
+    },
+    "asked after training": {
+      "trees in all searches": 240000,
+      "trials stopped in all searches": 377,
+      "trees compared with no pruning": 1.0,
+      "processor time compared with no pruning": 1.009,
+      "validation": 0.9737,
+      "new rows": 0.9566
+    },
+    "asked during training": {
+      "trees in all searches": 139065,
+      "trials stopped in all searches": 377,
+      "trees compared with no pruning": 0.5794,
+      "processor time compared with no pruning": 0.6173,
+      "validation": 0.9737,
+      "new rows": 0.9566
+    }
+  },
+  "first search, trials stopped at 21 trees": 22,
+  "fewest and most trees in one search": [
+    5014,
+    8966
+  ],
+  "pruned minus full, validation": {
+    "mean": -0.0009,
+    "margin": 0.0063,
+    "verdict": "within noise"
+  },
+  "pruned minus full, new rows": {
+    "mean": 0.0048,
+    "margin": 0.014,
+    "verdict": "within noise"
+  },
+  "searches with the same winner as without pruning": 11,
+  "searches with the same winner whenever asked": 20
+}
