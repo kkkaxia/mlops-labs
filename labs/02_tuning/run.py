@@ -1,7 +1,7 @@
 """Lab 2: does the search for parameters help on data it has not seen? The searches are read from searches.json.
 
 python labs/02_tuning/run.py       # a few seconds
-python labs/02_tuning/search.py    # repeats the searches, about an hour of processor time
+python labs/02_tuning/search.py    # repeats the searches, one to three hours of processor time
 """
 
 import json
@@ -17,6 +17,7 @@ from mlopslab.evaluate import compare
 
 HERE = Path(__file__).parent
 POINTS = 100  # results are shown in percentage points
+RATIO = 1 / 4  # test rows for one training row, the same in every division into five folds
 
 
 def column(rows: list[dict], name: str) -> np.ndarray:
@@ -25,18 +26,18 @@ def column(rows: list[dict], name: str) -> np.ndarray:
 
 def nested(rows: list[dict], digits: int = 5) -> dict:
     """Every row comes from its own division, so the differences are paired and get the corrected interval."""
-    cv_gain = compare(column(rows, "cv_default"), column(rows, "cv_tuned"))
-    gain = compare(column(rows, "test_default"), column(rows, "test_tuned"))
-    promise = compare(column(rows, "test_tuned"), column(rows, "cv_tuned"))
+    cv_gain = column(rows, "cv_tuned") - column(rows, "cv_default")
+    gain = column(rows, "test_tuned") - column(rows, "test_default")
     better = np.sign(np.round(column(rows, "test_tuned") - column(rows, "test_default"), digits))
     return {
         "divisions": len(rows),
         "default, new rows": float(column(rows, "test_default").mean()),
         "tuned, new rows": float(column(rows, "test_tuned").mean()),
         "tuned, own cross-validation": float(column(rows, "cv_tuned").mean()),
-        "gain in cross-validation": cv_gain.report(),
-        "gain on new rows": gain.report(),
-        "cross-validation above new rows": promise.report(),
+        # The highest of many trials cannot be tested like a usual mean, so only its spread is given.
+        "gain in cross-validation": {"mean": float(cv_gain.mean()), "standard deviation": float(cv_gain.std(ddof=1))},
+        "gain on new rows": compare(0 * gain, gain, test_to_train=RATIO).report(),
+        "gain lost on new rows": compare(gain, cv_gain, test_to_train=RATIO).report(),
         "winners by max_features": dict(Counter(str(row["params"]["max_features"]) for row in rows).most_common()),
         "tuned better, equal, worse": [int((better == sign).sum()) for sign in (1, 0, -1)],
     }
@@ -91,8 +92,8 @@ def chart(saved: dict) -> None:
     axes[1].set_yticklabels([])
     kz.heading(
         fig,
-        "What Optuna gains is lost on 569 tumours and stays on 20 640 districts",
-        "Small dots: divisions of the data, each with its own search. Large dots and lines: mean and 95% interval.",
+        "The gain of Optuna is confirmed on 20 640 districts, not on 569 tumours",
+        "Small dots: divisions, each with its own search. Lines: standard deviation (blue), 95% interval (orange).",
         x=axes[0].get_position().x0 - 0.125,
         y=0.97,
     )
@@ -100,24 +101,22 @@ def chart(saved: dict) -> None:
 
 
 def spread(ax, rows: list[dict]) -> None:
-    """Differences for every division, their mean and its interval: in cross-validation and on new rows."""
+    """Differences for every division, their mean and the line around it: in cross-validation and on new rows."""
     rng = np.random.default_rng(0)
-    pairs = [("cv_default", "cv_tuned"), ("test_default", "test_tuned")]
-    for y, (first, second) in enumerate(pairs):
-        difference = (column(rows, second) - column(rows, first)) * POINTS
-        found = compare(np.zeros(len(difference)), difference)
+    found = nested(rows)
+    lines = [
+        ("cv", found["gain in cross-validation"], "standard deviation"),
+        ("test", found["gain on new rows"], "margin"),
+    ]
+    for y, (kind, gain, around) in enumerate(lines):
+        difference = (column(rows, f"{kind}_tuned") - column(rows, f"{kind}_default")) * POINTS
+        mean, reach = gain["mean"] * POINTS, gain[around] * POINTS
         color = kz.SERIES[y]
         ax.scatter(difference, y + 0.16 + rng.uniform(0, 0.22, len(difference)), s=22, color=color, alpha=0.45, lw=0)
-        ax.plot([found.mean - found.margin, found.mean + found.margin], [y - 0.04] * 2, color=color, linewidth=3)
-        ax.plot(found.mean, y - 0.04, "o", color=color, markersize=11)
-        label = f"{found.mean:+.1f} ± {found.margin:.1f}"
-        place = {
-            "xytext": (0, 11),
-            "textcoords": "offset points",
-            "ha": "center",
-            "bbox": {"fc": kz.PAPER, "ec": "none", "pad": 1},
-        }
-        ax.annotate(label, (found.mean, y - 0.04), **place, color=kz.INK, fontsize=12, fontweight="semibold")
+        ax.plot([mean - reach, mean + reach], [y - 0.04] * 2, color=color, linewidth=3)
+        ax.plot(mean, y - 0.04, "o", color=color, markersize=11)
+        ax.text(mean + reach + 0.15, y - 0.04, f"{mean:+.1f} ± {reach:.1f}", va="center", color=kz.INK, fontsize=12,
+                fontweight="semibold")  # fmt: skip
     ax.axvline(0, color=kz.INK, linewidth=0.9, zorder=0.5)
     ax.set(ylim=(1.55, -0.45), xlabel="tuned minus default, percentage points")
     ax.set_yticks([0.1, 1.1], ["in the search itself", "on new rows"], color=kz.INK, fontsize=12)

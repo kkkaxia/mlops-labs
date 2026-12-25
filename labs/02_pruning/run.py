@@ -10,7 +10,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from mlopslab import pruning, report
+from mlopslab import data, pruning, report
 from mlopslab import style as kz
 from mlopslab.evaluate import compare
 
@@ -25,6 +25,8 @@ def main() -> None:
     kz.use()
     saved = json.loads((HERE / "searches.json").read_text(encoding="utf-8"))
     full, late, early = (saved[name] for name in pruning.METHODS)
+    parts = pruning.divide(*data.read())
+    ratio = len(parts.test[1]) / len(parts.train[1])  # 114 / 341, the validation part has 114 rows as well
     results = {
         "divisions": len(full),
         "trials in a search": pruning.TRIALS,
@@ -43,8 +45,12 @@ def main() -> None:
         },
         "first search, trials stopped at 21 trees": early[0]["trained"].count(21),
         "fewest and most trees in one search": [int(f(column(early, "trees"))) for f in (min, max)],
-        "pruned minus full, validation": compare(column(full, "validation"), column(early, "validation")).report(),
-        "pruned minus full, new rows": compare(column(full, "test"), column(early, "test")).report(),
+        "pruned minus full, validation": compare(
+            column(full, "validation"), column(early, "validation"), test_to_train=ratio
+        ).report(),
+        "pruned minus full, new rows": compare(
+            column(full, "test"), column(early, "test"), test_to_train=ratio
+        ).report(),
         "searches with the same winner as without pruning": sum(
             a["params"] == b["params"] for a, b in zip(full, early, strict=True)
         ),

@@ -15,10 +15,7 @@ DIVISIONS = 20
 
 def one(method: str, number: int) -> dict:
     """Division and search share one number, so the methods can be compared in pairs."""
-    result = pruning.search(method, pruning.divide(*data.read(), seed=number), number)
-    if number or method != "asked during training":  # trees of single trials are needed only for the chart
-        del result["trained"]
-    return result
+    return pruning.search(method, pruning.divide(*data.read(), seed=number), number)
 
 
 def main() -> None:

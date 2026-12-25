@@ -14,7 +14,7 @@
       "trees in all searches": 240000,
       "trials stopped in all searches": 377,
       "trees compared with no pruning": 1.0,
-      "processor time compared with no pruning": 1.0035,
+      "processor time compared with no pruning": 1.009,
       "validation": 0.9737,
       "new rows": 0.9566
     },
@@ -22,7 +22,7 @@
       "trees in all searches": 139065,
       "trials stopped in all searches": 377,
       "trees compared with no pruning": 0.5794,
-      "processor time compared with no pruning": 0.5754,
+      "processor time compared with no pruning": 0.6173,
       "validation": 0.9737,
       "new rows": 0.9566
     }
@@ -34,12 +34,12 @@
   ],
   "pruned minus full, validation": {
     "mean": -0.0009,
-    "margin": 0.0056,
+    "margin": 0.0063,
     "verdict": "within noise"
   },
   "pruned minus full, new rows": {
     "mean": 0.0048,
-    "margin": 0.0124,
+    "margin": 0.014,
     "verdict": "within noise"
   },
   "searches with the same winner as without pruning": 11,

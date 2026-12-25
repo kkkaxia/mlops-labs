@@ -14,7 +14,7 @@ the final score.
 |---|---:|---:|---:|
 | trials stopped, out of 800 | 0 | 377 | 377 |
 | trees trained | 240 000 | 240 000 | 139 065 |
-| processor time | 100% | 100% | 58% |
+| processor time | 100% | 101% | 62% |
 | accuracy on validation rows | 97.5% | 97.4% | 97.4% |
 | accuracy on new rows | 95.2% | 95.7% | 95.7% |
 
@@ -22,10 +22,11 @@ the final score.
   pruned after all the work had been done.
 - Now the question is asked after every tree, before the next one is trained. The decisions and the winners are the same in all 20 searches, with 42% fewer
   trees.
-- Stopping changed the winner in 9 of 20 searches, because the next trials learn from the earlier ones. The change of accuracy on new rows is +0.5 ± 1.2
+- Stopping changed the winner in 9 of 20 searches, because the next trials learn from the earlier ones. The change of accuracy on new rows is +0.5 ± 1.4
   points, within noise.
+- Processor time depends on what else the computer does, so it changes from run to run. The number of trees does not.
 - The rule is asked for the first time after 21 trees, as in the first version.
-- The table was counted on macOS with scikit-learn 1.10. On Linux or with scikit-learn 1.9 the scores of boosting differ a little, so a single search can
+- The table was calculated on macOS with scikit-learn 1.10. On Linux or with scikit-learn 1.9 the scores of boosting differ a little, so a single search can
   stop other trials. All 20 searches were not repeated there.
 
 ## Checks
@@ -39,5 +40,5 @@ without those lines.
 
 ## Code
 
-[`src/mlopslab/pruning.py`](../../src/mlopslab/pruning.py). `python labs/02_pruning/run.py` counts the results from the saved searches,
+[`src/mlopslab/pruning.py`](../../src/mlopslab/pruning.py). `python labs/02_pruning/run.py` calculates the results from the saved searches,
 `python labs/02_pruning/search.py` repeats them in about three minutes on nine cores.

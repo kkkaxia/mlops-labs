@@ -6,17 +6,16 @@
     "tuned, own cross-validation": 0.9635,
     "gain in cross-validation": {
       "mean": 0.0061,
-      "margin": 0.0052,
-      "verdict": "larger than noise"
+      "standard deviation": 0.005
     },
     "gain on new rows": {
       "mean": -0.0044,
       "margin": 0.0115,
       "verdict": "within noise"
     },
-    "cross-validation above new rows": {
-      "mean": 0.0103,
-      "margin": 0.0245,
+    "gain lost on new rows": {
+      "mean": 0.0105,
+      "margin": 0.0133,
       "verdict": "within noise"
     },
     "winners by max_features": {
@@ -37,17 +36,16 @@
     "tuned, own cross-validation": 0.8097,
     "gain in cross-validation": {
       "mean": 0.0122,
-      "margin": 0.0015,
-      "verdict": "larger than noise"
+      "standard deviation": 0.0011
     },
     "gain on new rows": {
       "mean": 0.0093,
       "margin": 0.004,
       "verdict": "larger than noise"
     },
-    "cross-validation above new rows": {
-      "mean": -0.0096,
-      "margin": 0.0116,
+    "gain lost on new rows": {
+      "mean": 0.0029,
+      "margin": 0.0038,
       "verdict": "within noise"
     },
     "winners by max_features": {

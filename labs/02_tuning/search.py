@@ -1,4 +1,4 @@
-"""Lab 2: all searches with Optuna. They take about an hour of processor time, so they are saved in searches.json.
+"""Lab 2: all searches with Optuna. They take one to three hours of processor time, so they are saved in searches.json.
 
 python labs/02_tuning/search.py            # every part
 python labs/02_tuning/search.py tumours    # one part: tumours, seeds, noise, houses or trials
@@ -55,7 +55,7 @@ def random_answers() -> list:
 
 
 def typical(rows: list[dict]) -> int:
-    """The division whose two gains, in the search and on new rows, are closest to the average of all divisions."""
+    """The first division whose gains, in the search and on new rows, are closest to the average of all."""
     gains = np.array([[row[f"{kind}_tuned"] - row[f"{kind}_default"] for kind in ("cv", "test")] for row in rows])
     return int(np.argmin(np.hypot(*(gains - gains.mean(axis=0)).T).round(9)))
 

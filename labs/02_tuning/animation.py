@@ -22,7 +22,7 @@ POINTS = 100  # results are shown in percentage points
 FIRST, TRIAL, PAUSE, STEP, LAST = 1200, 90, 700, 100, 2800  # how long frames stay, in milliseconds
 STEPS = 10  # frames in which the 50 divisions appear
 TITLE = "The search finds a better score, new rows do not confirm it"
-NOTE = "Accuracy on 569 tumours. Grey dots: single trials. Large dots on the right: mean and 95% interval."
+NOTE = "Accuracy, 569 tumours. Grey: single trials. Lines: standard deviation (blue), 95% interval (orange)."
 WAYS = [("cv", "in the search", kz.SERIES[0]), ("test", "on new rows", kz.SERIES[1])]
 
 
@@ -58,9 +58,10 @@ def frame(saved: dict, trials: int, divisions: int) -> Image.Image:
         found, shift = gains(saved["tumours"], kind), rng.uniform(-0.2, 0.2, len(saved["tumours"]))
         right.scatter(place + shift[:divisions], found[:divisions], s=20, color=color, alpha=0.45, lw=0)
         if divisions == len(found):
-            mean = compare(np.zeros(len(found)), found)
-            right.errorbar(place + 0.36, mean.mean, yerr=mean.margin, fmt="o", color=color, markersize=9, linewidth=3)
-            right.text(place + 0.1, 3.5, f"{mean.mean:+.1f} ± {mean.margin:.1f}", ha="center", va="center",
+            interval = compare(0 * found, found, test_to_train=1 / 4)
+            reach = found.std(ddof=1) if kind == "cv" else interval.margin
+            right.errorbar(place + 0.36, found.mean(), yerr=reach, fmt="o", color=color, markersize=9, linewidth=3)
+            right.text(place + 0.1, 3.5, f"{found.mean():+.1f} ± {reach:.1f}", ha="center", va="center",
                        fontsize=13, fontweight="semibold", color=color)  # fmt: skip
     right.set(xlim=(-0.45, 1.6), xticks=[0.1, 1.1], yticklabels=[])
     right.set_xticklabels([label for _, label, _ in WAYS])
