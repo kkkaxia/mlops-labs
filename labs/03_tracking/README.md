@@ -17,7 +17,7 @@ Sixty more runs change one thing each, 20 runs for every thing:
 | `max_depth` from 1 to 20 | 6 to 12 | 91.6% to 95.8% |
 | division of the data | 1 to 10 | 93.0% to 99.3% |
 
-The same model gets 93.0% or 99.3% depending on which tumours are in the test. Two runs in the table of MLflow can be compared only when they
+The same settings give 93.0% or 99.3%, depending on the division of the data. Every division trains its own forest. Two runs in the table of MLflow can be compared only when they
 used the same rows. That is why the pipeline saves the MD5 of the training and the test part with every run.
 
 ![Table of runs in MLflow sorted by accuracy: 20 runs with the same settings and another division of the data](../../docs/mlflow.png)

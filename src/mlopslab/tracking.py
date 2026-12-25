@@ -58,17 +58,21 @@ def metrics(actual, predicted) -> dict[str, float]:
     }
 
 
-def log(name: str, params: dict, values: dict[str, float], *, tags: dict | None = None, model=None) -> str:
-    """Save one run and return the address of its model, or the number of the run when there is no model."""
-    with mlflow.start_run(run_name=name, tags=tags) as run:
-        mlflow.log_params(params)
-        mlflow.log_metrics(values)
-        if model is None:
-            return run.info.run_id
-        requirements = ["scikit-learn", "skops"]
-        saved = mlflow.sklearn.log_model(
-            model, name="model", skops_trusted_types=FOREST_TYPES, pip_requirements=requirements
-        )
+def run(name: str, tags: dict | None = None) -> mlflow.ActiveRun:
+    """Start a run. The model is trained inside it, so MLflow shows how long that took."""
+    return mlflow.start_run(run_name=name, tags=tags)
+
+
+def log(params: dict, values: dict[str, float], *, model=None) -> str | None:
+    """Save the results in the run that is open now and return the address of the model, if there is one."""
+    mlflow.log_params(params)
+    mlflow.log_metrics(values)
+    if model is None:
+        return None
+    requirements = ["scikit-learn", "skops"]
+    saved = mlflow.sklearn.log_model(
+        model, name="model", skops_trusted_types=FOREST_TYPES, pip_requirements=requirements
+    )
     return saved.model_uri
 
 

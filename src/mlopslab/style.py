@@ -91,7 +91,7 @@ def title(ax, text: str, note: str | None = None) -> None:
 def tag(ax, text: str, x: float = 0.0, y: float = 1.0, *, dark: bool = True) -> None:
     """Small monospaced tag sitting on the top-left corner of the axes, as in the CV."""
     ax.annotate(
-        f" {text.lower()} ",
+        f" {text} ",
         xy=(x, y),
         xycoords="axes fraction",
         xytext=(2.25, 2.25),  # the padding of the tag, so that its edge lines up with the frame

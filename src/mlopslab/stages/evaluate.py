@@ -27,7 +27,8 @@ def main() -> None:
     )
     versions = {"train_md5": file_md5(Path("data/prepared/train.csv")), "test_md5": file_md5(test)}
     tracking.start("pipeline")
-    address = tracking.log("dvc repro", {**params["data"], **params["model"]}, metrics, tags=versions, model=model)
+    with tracking.run("dvc repro", versions):  # training is a separate stage, so the run covers only saving
+        address = tracking.log({**params["data"], **params["model"]}, metrics, model=model)
     print(json.dumps(metrics, indent=2))
     print(f"Saved in {tracking.store()} as {address}")
 

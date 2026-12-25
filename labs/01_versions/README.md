@@ -6,7 +6,7 @@ Data under DVC, and a pipeline that repeats only the stages touched by a change.
 
 ## What came out
 
-The pipeline has three stages: `prepare` divides the table, `train` builds the forest, `evaluate` counts the metrics and adds a run to MLflow. The
+The pipeline has three stages: `prepare` divides the table, `train` builds the forest, `evaluate` calculates the metrics and adds a run to MLflow. The
 stages that should start after each change were written down in [`run.py`](run.py) from the graph in [`dvc.yaml`](../../dvc.yaml), and then compared with
 what `dvc repro` really started. All seven steps agree.
 

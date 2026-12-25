@@ -36,20 +36,22 @@ def train_and_log(settings: dict, batch: str) -> dict[str, dict]:
         for value in values:
             chosen = {part: {k: value if k == name else v for k, v in settings[part].items()} for part in settings}
             X_train, X_test, y_train, y_test = split(X, y, **chosen["data"])
-            model = RandomForestClassifier(**chosen["model"], n_jobs=-1).fit(X_train, y_train)
             run = f"{name} {value}"
-            direct[run] = tracking.metrics(y_test, model.predict(X_test))
-            tracking.log(run, {**chosen["data"], **chosen["model"]}, direct[run], tags={"batch": batch, "group": group})
+            with tracking.run(run, {"batch": batch, "group": group}):
+                model = RandomForestClassifier(**chosen["model"], n_jobs=-1).fit(X_train, y_train)
+                direct[run] = tracking.metrics(y_test, model.predict(X_test))
+                tracking.log({**chosen["data"], **chosen["model"]}, direct[run])
     return direct
 
 
 def first_version(settings: dict, batch: str) -> dict:
     """The model of the first version: metrics checked against scikit-learn, model read back from MLflow."""
     X_train, X_test, y_train, y_test = split(*data.read(), **settings["data"])
-    model = RandomForestClassifier(**settings["model"]).fit(X_train, y_train)
-    predicted = model.predict(X_test)
-    values = tracking.metrics(y_test, predicted)
-    address = tracking.log("first version", settings["model"], values, tags={"batch": f"{batch}, model"}, model=model)
+    with tracking.run("first version", {"batch": f"{batch}, model"}):
+        model = RandomForestClassifier(**settings["model"]).fit(X_train, y_train)
+        predicted = model.predict(X_test)
+        values = tracking.metrics(y_test, predicted)
+        address = tracking.log(settings["model"], values, model=model)
     returned = mlflow.sklearn.load_model(address)
     table = tracking.confusion(y_test, predicted)
     return {
@@ -97,7 +99,7 @@ def chart(first: dict, wrong: dict[str, list[int]]) -> None:
     kz.tag(right, "one thing changed, 20 runs each", dark=False)
     kz.heading(
         fig,
-        "Another division of the data changes the result more than any setting",
+        "Another division gives from 1 to 10 wrong answers, another seed always 6",
         "Left: the model of the first version. Right: numbers in the dots count the MLflow runs with this result.",
         x=left.get_position().x0 - 0.03,
         y=0.98,
