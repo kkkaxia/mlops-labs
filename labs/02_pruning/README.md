@@ -27,7 +27,7 @@ the final score.
 - Processor time depends on what else the computer does, so it changes from run to run. The number of trees does not.
 - The rule is asked for the first time after 21 trees, as in the first version.
 - The table was calculated on macOS with scikit-learn 1.10. On Linux or with scikit-learn 1.9 the scores of boosting differ a little, so a single search can
-  stop other trials. All 20 searches were not repeated there.
+  stop other trials. The full set of searches was not repeated there.
 
 ## Checks
 

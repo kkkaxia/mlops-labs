@@ -10,8 +10,9 @@
 
 # MLOps labs
 
-One command, `dvc repro --force`, prepares the data, trains a model, counts its metrics and saves the run in MLflow. Anyone who runs it gets the same numbers.
-The labs then measure what Optuna adds to this model: 50 trials raise the score inside the search by 0.6 points and give nothing on new data.
+One command, `dvc repro --force`, prepares the data, trains a model, calculates its metrics and saves the run in MLflow. Anyone who runs it gets the same numbers.
+The labs then measure what Optuna adds to this model: 50 trials raise the score inside the search by 0.6 points, but new data do not
+confirm this gain. On a table 36 times larger they do.
 
 [Labs](#labs) | [Tuning](#does-tuning-help) | [Mistakes found](#mistakes-found-while-rewriting) | [Run it](#run-it) | [Structure](#structure)
 
@@ -24,20 +25,21 @@ The labs then measure what Optuna adds to this model: 50 trials raise the score 
 </tr>
 <tr>
 <td><a href="labs/02_pruning/README.md"><img src="docs/cards/02_pruning.png" alt="Trees trained: 100% without pruning, 100% in the first version, 58% now" width="100%"></a><br><b><a href="labs/02_pruning/README.md">2. Stopping weak trials</a></b><br>Pruning trains 42% fewer trees. In the first version it saved none, because it asked after the training.</td>
-<td><a href="labs/03_tracking/README.md"><img src="docs/cards/03_tracking.png" alt="Wrong answers: always 6 with other seeds, from 1 to 10 with other divisions" width="100%"></a><br><b><a href="labs/03_tracking/README.md">3. Runs in MLflow</a></b><br>The same model gets 93.0% or 99.3%, depending on which tumours are in the test.</td>
+<td><a href="labs/03_tracking/README.md"><img src="docs/cards/03_tracking.png" alt="Wrong answers: always 6 with other seeds, from 1 to 10 with other divisions" width="100%"></a><br><b><a href="labs/03_tracking/README.md">3. Runs in MLflow</a></b><br>The same settings give 93.0% or 99.3%, depending on the division of the data.</td>
 </tr>
 </table>
 
 ## Does tuning help?
 
 Optuna shows the best cross-validation score it has found. This is the highest of 50 numbers, so a part of it is luck. To see how much is left, every
-division of the data gets its own search, and the winner is compared with the default random forest on rows that the search did not use.
+division of the data (a train/test split) gets its own search, and the winner is compared with the default random forest on rows that the search did not use.
 
 <img src="docs/tuning.gif" alt="Animation of 50 trials of Optuna on 569 tumours: the best score in the search rises to 0.7 points above the default forest, on new rows the same forests end at 0.0. In all 50 searches: +0.6 ± 0.5 in the search, -0.4 ± 1.1 on new rows" width="100%">
 
-Left: the search whose gains are closest to the average. Both tables are in [lab 2](labs/02_tuning/README.md).
+Left: the first of seven searches whose gains are equally close to the average. Both tables are in [lab 2](labs/02_tuning/README.md).
 
-- **569 tumours:** the search gains 0.6 points of accuracy for itself. On new rows the difference is -0.4 ± 1.1 points, within noise.
+- **569 tumours:** the search gains 0.6 points of accuracy for itself. On new rows the difference is -0.4 ± 1.1 points, within noise. A small gain is
+  not excluded.
 - **20 640 districts of California:** the gain on new rows is 0.9 ± 0.4 points of R2, in all 10 divisions. The method can find a gain when there is one.
 - **Random answers:** the right score is 50%, the search reports 54.5% on average.
 
@@ -61,7 +63,7 @@ Every effect was repeated by running the first version or its settings. The numb
 ```bash
 git clone https://github.com/kkkaxia/mlops-labs.git
 cd mlops-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 dvc repro --force
 ```
@@ -74,7 +76,8 @@ skip the last stage. After that, plain `dvc repro` runs only what has changed. S
 Every lab has its own script, for example `python labs/01_versions/run.py`, which writes `figure.png` and `results.json` next to itself. Labs 1 and 2 download
 California Housing once (0.4 MB).
 
-Tests: `pytest`, a few minutes. They run the labs again and compare the numbers with the saved ones. The notebook is checked with
+Tests: `pytest`, a few minutes. They run the labs again and compare the numbers with the saved ones. The searches of lab 2 take hours, so their results are
+saved: the tests repeat one division of pruning, score four saved winners again and check that the other rows are possible. The notebook is checked with
 `pytest --nbmake notebooks`.
 
 ## Structure

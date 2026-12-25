@@ -8,8 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 - Separate scripts became one package, `mlopslab`, and one DVC pipeline: `prepare`, `train`, `evaluate`. It gives the numbers of the first version of lab 3,
   accuracy 0.9580 and F1 0.9547.
-- Tuning is judged on 50 divisions of the data instead of one. The gain on new rows is -0.4 ± 1.1 points, within noise. In the first version cross-validation went from
-  0.9538 to 0.9626, and the test gave 0.9561 both times.
+- Tuning is judged on 50 divisions of the data instead of one. The gain on new rows is -0.4 ± 1.1 points, within noise, so a small gain is not excluded. In the
+  first version cross-validation went from 0.9538 to 0.9626, and the test gave 0.9561 both times.
 - One list of packages in `pyproject.toml` replaces `requirements.txt` and `environment.yml`, which had different versions of pandas.
 
 ### Fixed
@@ -28,7 +28,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 - Tables with random answers, where the right score is known: 50%.
 - A check of which stages DVC runs in seven steps, compared with the graph of the pipeline.
 - 60 runs in MLflow that show how much the division of the data changes a result.
-- Tests with answers calculated by hand, and a test that the saved numbers can be reproduced.
+- Tests with answers calculated by hand. The labs are run again and must give the saved numbers. The long searches are repeated only in part: one division of
+  pruning and four winners of tuning.
+- A CI job with the lowest versions from `pyproject.toml`.
 - An animation of one search and the results of all 50, drawn from the saved trials.
 - A notebook, README in English and Polish.
 

@@ -11,7 +11,8 @@
 # Laboratoria z MLOps
 
 Jedno polecenie, `dvc repro --force`, przygotowuje dane, trenuje model, liczy metryki i zapisuje uruchomienie w MLflow. Każdy, kto je wykona, dostanie te same
-liczby. Laboratoria mierzą potem, ile do tego modelu dodaje Optuna: 50 prób podnosi wynik w samym szukaniu o 0,6 punktu, a na nowych danych nie daje nic.
+liczby. Laboratoria mierzą potem, ile do tego modelu dodaje Optuna: 50 prób podnosi wynik w samym szukaniu o 0,6 punktu, ale nowe dane tego
+zysku nie potwierdzają. Potwierdzają go na tabeli 36 razy większej.
 
 [Laboratoria](#laboratoria) | [Strojenie](#czy-strojenie-pomaga) | [Znalezione błędy](#błędy-znalezione-przy-przepisywaniu) | [Uruchomienie](#uruchomienie) | [Struktura](#struktura)
 
@@ -26,20 +27,21 @@ Opisy laboratoriów są po angielsku.
 </tr>
 <tr>
 <td><a href="labs/02_pruning/README.md"><img src="docs/cards/02_pruning.png" alt="Wytrenowane drzewa: 100% bez przerywania, 100% w pierwszej wersji, 58% teraz" width="100%"></a><br><b><a href="labs/02_pruning/README.md">2. Przerywanie słabych prób</a></b><br>Przerywanie (pruning) oszczędza 42% drzew. W pierwszej wersji nie oszczędzało nic, bo pytanie padało po treningu.</td>
-<td><a href="labs/03_tracking/README.md"><img src="docs/cards/03_tracking.png" alt="Błędne odpowiedzi: zawsze 6 przy innych ziarnach, od 1 do 10 przy innych podziałach" width="100%"></a><br><b><a href="labs/03_tracking/README.md">3. Uruchomienia w MLflow</a></b><br>Ten sam model dostaje 93,0% albo 99,3%, zależnie od tego, które guzy trafiły do testu.</td>
+<td><a href="labs/03_tracking/README.md"><img src="docs/cards/03_tracking.png" alt="Błędne odpowiedzi: zawsze 6 przy innych ziarnach, od 1 do 10 przy innych podziałach" width="100%"></a><br><b><a href="labs/03_tracking/README.md">3. Uruchomienia w MLflow</a></b><br>Te same ustawienia dają 93,0% albo 99,3%, zależnie od podziału danych.</td>
 </tr>
 </table>
 
 ## Czy strojenie pomaga?
 
 Optuna pokazuje najlepszy wynik walidacji krzyżowej, jaki znalazła. Jest to najwyższa z 50 liczb, więc część tego wyniku to szczęście. Żeby sprawdzić, ile
-z niego zostaje, każdy podział danych ma własne szukanie, a zwycięzca jest porównany z domyślnym lasem losowym na wierszach, których szukanie nie używało.
+z niego zostaje, każdy podział danych na część treningową i testową ma własne szukanie, a zwycięzca jest porównany z domyślnym lasem losowym na wierszach, których szukanie nie używało.
 
 <img src="docs/tuning.gif" alt="Animacja 50 prób Optuny na 569 guzach: najlepszy wynik w szukaniu rośnie do 0,7 punktu ponad domyślny las, a na nowych wierszach te same lasy kończą na 0,0. We wszystkich 50 szukaniach: +0,6 ± 0,5 w szukaniu, -0,4 ± 1,1 na nowych wierszach" width="100%">
 
-Po lewej szukanie, którego zyski są najbliższe średniej. Obie tabele opisuje [laboratorium 2](labs/02_tuning/README.md).
+Po lewej pierwsze z siedmiu szukań, których zyski są tak samo blisko średniej. Obie tabele opisuje [laboratorium 2](labs/02_tuning/README.md).
 
 - **569 guzów:** w samym szukaniu dokładność rośnie o 0,6 punktu. Na nowych wierszach różnica wynosi -0,4 ± 1,1 punktu, czyli mieści się w granicach szumu.
+  Niewielkiego zysku nie można wykluczyć.
 - **20 640 okręgów Kalifornii:** zysk na nowych wierszach to 0,9 ± 0,4 punktu R2, we wszystkich 10 podziałach. Ta metoda znajduje więc zysk, jeśli on istnieje.
 - **Losowe odpowiedzi:** poprawny wynik to 50%, a szukanie podaje średnio 54,5%.
 
@@ -64,7 +66,7 @@ Każdy skutek został powtórzony przez uruchomienie pierwszej wersji albo jej u
 ```bash
 git clone https://github.com/kkkaxia/mlops-labs.git
 cd mlops-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 dvc repro --force
 ```
@@ -77,7 +79,9 @@ w [`params.yaml`](params.yaml). Serwer ani konto nie są potrzebne. Uruchomienia
 Każde laboratorium ma własny skrypt, na przykład `python labs/01_versions/run.py`, który zapisuje obok siebie `figure.png` i `results.json`. Laboratoria 1 i 2
 pobierają raz tabelę California Housing (0,4 MB).
 
-Testy: `pytest`, kilka minut. Uruchamiają laboratoria od nowa i porównują liczby z zapisanymi. Notatnik sprawdza `pytest --nbmake notebooks`.
+Testy: `pytest`, kilka minut. Uruchamiają laboratoria od nowa i porównują liczby z zapisanymi. Szukania z laboratorium 2 trwają godziny, więc ich wyniki są
+zapisane: testy powtarzają jeden podział z przerywaniem, od nowa oceniają czterech zapisanych zwycięzców i sprawdzają, czy pozostałe wiersze są możliwe.
+Notatnik sprawdza `pytest --nbmake notebooks`.
 
 ## Struktura
 

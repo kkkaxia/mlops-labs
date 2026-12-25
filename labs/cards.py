@@ -46,9 +46,12 @@ def stages(ax) -> None:
 
 def gains(ax, *, size: float = 24) -> None:
     found = report.load(LABS / "02_tuning")["tumours"]
-    rows = [("in the search", "gain in cross-validation"), ("on new rows", "gain on new rows")]
-    for y, (label, name) in enumerate(rows):
-        mean, margin = found[name]["mean"] * 100, found[name]["margin"] * 100
+    rows = [
+        ("in the search", "gain in cross-validation", "standard deviation"),
+        ("on new rows", "gain on new rows", "margin"),
+    ]
+    for y, (label, name, around) in enumerate(rows):
+        mean, margin = found[name]["mean"] * 100, found[name][around] * 100
         color = kz.SERIES[y]
         ax.plot([mean - margin, mean + margin], [y, y], color=color, linewidth=size / 4, solid_capstyle="butt")
         ax.plot(mean, y, "o", color=color, markersize=size / 1.3)
